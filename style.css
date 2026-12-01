@@ -198,3 +198,7 @@ h3.sec span{font-family:var(--f-body);font-weight:400;font-size:.8rem;color:var(
 .wseg{grid-template-columns:1fr 1fr;margin-top:14px}
 .ktiles{margin-top:8px}
 @media (max-width:420px){.kq{font-size:2rem}.kq.sent{font-size:1.15rem}}
+
+.tile.speed{text-decoration:none;border:2px solid var(--gold);background:var(--gold-soft)}
+.tile.speed.done{border-color:var(--good);background:var(--good-soft)}
+.tile.speed .bar{flex:none}
