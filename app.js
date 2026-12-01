@@ -112,6 +112,7 @@ function renderHome() {
     <button class="btn primary big" id="go" ${next ? '' : 'disabled'}>${next ? `오늘 이어서 풀기 · Day ${next}` : AVAIL.length < NDAYS ? `Day ${AVAIL.length + 1} 준비 중` : '모든 Day 완료!'}</button>
     <button class="btn no" id="rv" ${nw ? '' : 'disabled'}>오답 다시 풀기 (${nw}개)</button>
   </div>
+  ${speedTile()}
   <h3 class="sec">Day 1~12 <span>하루 20문법 · 200문제</span></h3>
   <div class="tiles">${tiles.join('')}</div>
   <p class="note">Day를 끝까지 풀면 그 Day의 틀린 문제로 오답 라운드가 이어지고, 전부 맞히면 완료됩니다.</p>
@@ -120,6 +121,23 @@ function renderHome() {
   $('#rv').onclick = () => startReview();
   $$('.tile[data-day]').forEach(b => b.onclick = () => openDay(+b.dataset.day));
   kBindHome();
+}
+
+// 스피드문법 DAY(speed/ 앱, 같은 사이트라 localStorage 공유): 100문형 × 3회독 = 10세트 × 3
+function speedTile() {
+  let done = 0, r = 1;
+  try {
+    const p = (JSON.parse(localStorage.getItem('n1speed.v1')) || {}).prog || {};
+    for (let i = 1; i <= 3; i++) done += Object.keys(p[i] || {}).filter(k => p[i][k]).length;
+  } catch (e) {}
+  r = Math.min(3, Math.floor(done / 10) + 1);
+  const all = done >= 30;
+  return `<h3 class="sec">스피드문법 DAY <span>체크북 100문형 · 시험 전 3회독</span></h3>
+  <a class="tile speed${all ? ' done' : ''}" href="speed/">
+    <span class="th"><b>⚡ 스피드문법</b><em>001~100</em>${all ? '<span class="ck" aria-label="완료">✓</span>' : ''}</span>
+    <span class="ts">${all ? '3회독 완료' : `${r}회독 중 · 세트 ${done}/30`}</span>
+    <span class="bar"><i style="width:${pct(done, 30)}%"></i></span>
+    <span class="ts">1회독 뜻 → 2회독 예문 빈칸 → 3회독 문형</span></a>`;
 }
 
 /* ---------- 흐름 ---------- */
