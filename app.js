@@ -137,7 +137,10 @@ function speedTile() {
     <span class="th"><b>⚡ 스피드문법</b><em>001~100</em>${all ? '<span class="ck" aria-label="완료">✓</span>' : ''}</span>
     <span class="ts">${all ? '3회독 완료' : `${r}회독 중 · 세트 ${done}/30`}</span>
     <span class="bar"><i style="width:${pct(done, 30)}%"></i></span>
-    <span class="ts">1회독 뜻 → 2회독 예문 빈칸 → 3회독 문형</span></a>`;
+    <span class="ts">1회독 뜻 → 2회독 예문 빈칸 → 3회독 문형</span></a>
+  <a class="tile speed" href="shota/" style="margin-top:8px">
+    <span class="th"><b>🔮 예언 단어 50</b><em>쇼타쌤</em></span>
+    <span class="ts">모르면 뒤로, 알면 넘어가는 카드</span></a>`;
 }
 
 /* ---------- 흐름 ---------- */

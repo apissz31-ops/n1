@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>N1 예언 단어 50</title>
+<meta name="theme-color" content="#26a4b0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="예언단어50">
+<style>
+:root{--teal:#26a4b0;--teal-d:#0e98a2;--teal-dd:#0b7b84;--dark:#3a3a3a;--dark-d:#2a2a2a;--ink:#4a3418;--chip:#efece3;--bg:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;display:flex;flex-direction:column}
+header{background:var(--teal);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top) + 14px) 56px 10px;position:relative}
+header h1{margin:0;font-size:1.25rem;font-weight:700;line-height:1.3}
+header .cnt{font-size:1.15rem;font-weight:600}
+header .x{position:absolute;right:12px;bottom:14px;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+header .menu{position:absolute;left:12px;bottom:14px;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.sub{background:var(--teal);color:#fff;text-align:center;padding:8px;border-top:1px solid rgba(255,255,255,.5);font-size:.95rem}
+.bar{height:4px;background:#d9eff1}.bar i{display:block;height:100%;background:var(--teal-dd);width:0;transition:width .2s}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px;text-align:center;max-width:620px;width:100%;margin:0 auto}
+.pos{display:inline-block;background:var(--chip);color:#555;border-radius:99px;padding:3px 12px;font-size:.8rem;margin-bottom:10px}
+.r{font-size:1.6rem;min-height:2.1rem;color:var(--ink)}
+.w{font-size:3.6rem;color:var(--teal);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.2;margin:4px 0}
+.m{font-size:1.7rem;min-height:2.2rem;font-weight:600}
+.ex{margin-top:34px;font-size:1.2rem;color:var(--teal);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.6}
+.ex b{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ko{font-size:1.05rem;min-height:1.6rem;margin-top:6px}
+.hid{visibility:hidden}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);max-width:620px;width:100%;margin:0 auto}
+.btns button{border:0;border-radius:40px;padding:22px 8px;font-size:1.3rem;font-weight:700;cursor:pointer;font-family:inherit}
+.dk{background:var(--dark);color:#fff;box-shadow:0 6px 0 var(--dark-d)}
+.tl{background:var(--teal-d);color:#fff;box-shadow:0 6px 0 var(--teal-dd)}
+.tl.no{color:#ffd84a}
+.btns button:active{transform:translateY(3px);box-shadow:none}
+.end{text-align:center}.end .big{font-size:3rem}
+.end button{margin-top:14px}
+.list{width:100%;text-align:left;margin-top:16px}
+.list div{padding:8px 4px;border-bottom:1px solid #eee;font-size:.95rem}
+.list b{color:var(--teal);font-size:1.1rem}
+.home h2{color:var(--teal);margin:.2em 0}
+.home p{color:#666;line-height:1.6}
+.home .rd{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.home .rd span{background:var(--chip);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.home .rd span.ok{background:#d9f0e6;color:#2a7a52}
+</style>
+</head>
+<body>
+<header><button class="menu" id="home" aria-label="처음으로">≡</button><h1 id="ttl">N1 예언 단어 50</h1><div class="cnt" id="cnt"></div><button class="x" id="x" aria-label="처음으로">✕</button></header>
+<div class="sub" id="sub">쇼타쌤 N1 벼락치기 · 시험에 나올 단어 50개</div>
+<div class="bar"><i id="pb"></i></div>
+<main id="main"></main>
+<div class="btns" id="btns"></div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const KEY = 'n1shota50.v1';
+  const $ = (i) => document.getElementById(i);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const BY = {}; WORDS.forEach((w) => BY[w.id] = w);
+  let S = { round: 0, done: [], q: null, known: 0, total: 0, again: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  let showR = false, showM = false;
+
+  function home() {
+    S.q = null; save();
+    $('ttl').textContent = 'N1 예언 단어 50'; $('cnt').textContent = ''; $('pb').style.width = '0';
+    $('sub').textContent = '쇼타쌤 N1 벼락치기 · 시험에 나올 단어 50개';
+    const rd = [1, 2, 3, 4].map((i) => `<span class="${S.done.includes(i) ? 'ok' : ''}">${S.done.includes(i) ? '✓ ' : ''}${i}회독</span>`).join('');
+    $('main').innerHTML = `<div class="home"><h2>시험에 나올 단어 50개</h2>
+      <p>단어와 예문을 보고 뜻을 떠올려요.<br><b>공부하겠음</b>을 누르면 맨 뒤로 가서 또 나오고,<br><b>알고있음</b>을 누르면 넘어가요.</p>
+      <div class="rd">${rd}</div>
+      <div class="list">${WORDS.map((w) => `<div>${w.id}. <b>${esc(w.w)}</b> ${w.r !== w.w ? esc(w.r) + ' · ' : ''}${esc(w.m)}</div>`).join('')}</div></div>`;
+    const n = Math.min(4, S.done.length + 1);
+    $('btns').innerHTML = `<button class="tl" id="go">${n}회독 시작 (순서대로)</button><button class="dk" id="go2">${n}회독 시작 (섞기)</button>`;
+    $('go').onclick = () => start(n, false); $('go2').onclick = () => start(n, true);
+    window.scrollTo(0, 0);
+  }
+  function start(n, mix) {
+    const ids = WORDS.map((w) => w.id);
+    S.round = n; S.q = mix ? shuffle(ids) : ids; S.known = 0; S.total = ids.length; S.again = {}; save(); card();
+  }
+  function card() {
+    if (!S.q || !S.q.length) return finish();
+    const w = BY[S.q[0]]; showR = showM = false;
+    $('ttl').textContent = `N1 예언 단어 ${S.round}회독`;
+    $('cnt').textContent = `${S.known}/${S.total}`;
+    $('sub').textContent = `남은 카드 ${S.q.length}장${S.again[w.id] ? ' · 다시 나온 단어' : ''}`;
+    $('pb').style.width = (S.known / S.total * 100) + '%';
+    draw(w);
+  }
+  function draw(w) {
+    const ex = esc(w.ex).split(esc(w.w)).join(`<b>${esc(w.w)}</b>`);
+    $('main').innerHTML = `<span class="pos">${w.id} · ${esc(w.pos)}</span>
+      <div class="r ${showR ? '' : 'hid'}">${esc(w.r)}</div>
+      <div class="w">${esc(w.w)}</div>
+      <div class="m ${showM ? '' : 'hid'}">${esc(w.m)}</div>
+      <div class="ex">${ex}</div>
+      <div class="ko ${showM ? '' : 'hid'}">${esc(w.ko)}</div>`;
+    const open = showR && showM;
+    $('btns').innerHTML = (open ? '' : `<button class="dk" id="bm">ㅎ 한국어</button><button class="dk" id="br">あ ひらがな</button>`) +
+      `<button class="tl no" id="no">? 공부하겠음</button><button class="tl" id="ok">✓ 알고있음</button>`;
+    if ($('bm')) $('bm').onclick = () => { showM = true; draw(w); };
+    if ($('br')) $('br').onclick = () => { showR = true; draw(w); };
+    $('no').onclick = () => {
+      if (!showR || !showM) { showR = showM = true; draw(w); return; } // 먼저 답을 보여 주고 한 번 더 누르면 뒤로
+      S.q.push(S.q.shift()); S.again[w.id] = (S.again[w.id] || 0) + 1; save(); card();
+    };
+    $('ok').onclick = () => { S.q.shift(); S.known++; save(); card(); };
+  }
+  function finish() {
+    if (!S.done.includes(S.round)) S.done.push(S.round);
+    const hard = Object.entries(S.again).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => BY[id]);
+    S.q = null; save();
+    $('cnt').textContent = `${S.total}/${S.total}`; $('pb').style.width = '100%'; $('sub').textContent = '완료';
+    $('main').innerHTML = `<div class="end"><div class="big">🎉</div><h2>${S.round}회독 완료</h2>
+      <p>${hard.length ? '여러 번 다시 본 단어' : '한 번에 다 알았어요!'}</p>
+      <div class="list">${hard.map((w) => `<div><b>${esc(w.w)}</b> ${esc(w.r)} · ${esc(w.m)} <small>(${S.again[w.id]}번)</small></div>`).join('')}</div></div>`;
+    $('btns').innerHTML = `<button class="tl" id="hm">처음으로</button><button class="dk" id="nx">${Math.min(4, S.round + 1)}회독 섞어서</button>`;
+    $('hm').onclick = home; $('nx').onclick = () => start(Math.min(4, S.round + 1), true);
+  }
+  $('x').onclick = home; $('home').onclick = home;
+  if (S.q && S.q.length) card(); else home();
+})();
+</script>
+</body>
+</html>
